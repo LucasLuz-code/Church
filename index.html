@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versículos • Busca Inteligente</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Versículos</h1>
+            <p class="subtitle">Busca inteligente na Palavra</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalVerses">0</div>
+                <div class="stat-label">Versículos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalSearches">0</div>
+                <div class="stat-label">Buscas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalFavorites">0</div>
+                <div class="stat-label">Favoritos</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="search">Buscar</button>
+            <button class="tab" data-tab="favorites">Favoritos</button>
+            <button class="tab" data-tab="history">Histórico</button>
+        </div>
+
+        <div class="tab-content active" id="search-content">
+            <div class="search-container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Digite uma palavra ou tema (ex: amor, fé, esperança)..."
+                        autofocus
+                    >
+                    <button class="search-btn" id="searchBtn">Buscar</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <select class="filter-select" id="versionSelect">
+                    <option value="nvi">Nova Versão Internacional (NVI)</option>
+                    <option value="acf">Almeida Corrigida Fiel (ACF)</option>
+                    <option value="ra">Revista e Atualizada (RA)</option>
+                </select>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Buscando versículos...</p>
+            </div>
+
+            <div class="results" id="results"></div>
+        </div>
+
+        <div class="tab-content" id="favorites-content">
+            <div class="results" id="favoritesResults"></div>
+        </div>
+
+        <div class="tab-content" id="history-content">
+            <div class="results" id="historyResults"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
